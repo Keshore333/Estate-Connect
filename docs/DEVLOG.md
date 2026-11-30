@@ -13,3 +13,7 @@
 - **Did:** Branch `setup/docker-mysql`. Added `docker-compose.yml` (MySQL 8.4), `.env` (real secrets, ignored) and `.env.example` (template, committed). Container is up and healthy.
 - **Why:** Same DB version on every machine with no manual install. Port 3307 on the laptop maps to 3306 in the container, because local MySQL already uses 3306. A named volume keeps data when the container is removed. The healthcheck shows when MySQL is actually ready.
 - **Problems:** none.
+
+- **Did:** Switched to `application.yml`, connected to Docker MySQL on 3307, added Flyway migration V1 (property table). App starts and `/actuator/health` is UP.
+- **Why:** `ddl-auto: validate` so Flyway owns the schema and Hibernate only checks it. `price` is DECIMAL (exact money), CHECK constraints guard type, status and values at the DB level, and indexes cover the planned searches. `open-in-view: false` to avoid hidden lazy loading.
+- **Note:** Spring Boot doesn't read `.env`, so `DB_PASSWORD` is set in the terminal for now.
